@@ -35,10 +35,10 @@ local function SafeDestroy(inst)
 end
 
 ----------------------------------------------------------------------
--- Config (save / load) - file: Topi/<TenNguoiChoi>-Topi.json
+-- Config (save / load) - file: T-rex/<TenNguoiChoi>-T-rex.json
 ----------------------------------------------------------------------
-Library.ConfigFolder = "Topi"
-Library.ConfigSuffix = "-Topi.json"
+Library.ConfigFolder = "T-rex"
+Library.ConfigSuffix = "-T-rex.json"
 Library.AutoSave = true
 Library.Settings = {}
 local SavePending = false
@@ -309,24 +309,24 @@ end
 -- Chay lai script: xoa UI cu truoc khi tao UI moi
 do
 	local env = (type(getgenv) == "function" and getgenv()) or _G
-	local old = env.__TopiUI_Instance
+	local old = env.__T-rexUI_Instance
 	if type(old) == "table" and old ~= Library and type(old._FinalUnload) == "function" then
 		pcall(function() old:_FinalUnload() end)
 	end
 	-- quet them GUI con sot (ban lib cu chua co registry / unload loi)
 	pcall(function()
 		for _, g in ipairs(GetGuiParent():GetChildren()) do
-			if g:IsA("ScreenGui") and g.Name:sub(1, 7) == "TopiUI_" then g:Destroy() end
+			if g:IsA("ScreenGui") and g.Name:sub(1, 7) == "T-rexUI_" then g:Destroy() end
 		end
 	end)
-	env.__TopiUI_Instance = Library
+	env.__T-rexUI_Instance = Library
 end
 
 local Gui
 local function GetGui()
 	if Gui and Gui.Parent then return Gui end
 	Gui = Create("ScreenGui", {
-		Name = "TopiUI_" .. HttpService:GenerateGUID(false):sub(1, 8),
+		Name = "T-rexUI_" .. HttpService:GenerateGUID(false):sub(1, 8),
 		ResetOnSpawn = false, IgnoreGuiInset = true,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 999,
 	})
@@ -439,7 +439,7 @@ local function SetDOF(on)
 			end
 			if not Glass.DOF or not Glass.DOF.Parent then
 				local e = Instance.new("DepthOfFieldEffect")
-				e.Name = "TopiGlassDOF"
+				e.Name = "T-rexGlassDOF"
 				e.FarIntensity = 0
 				e.InFocusRadius = 0.1
 				e.NearIntensity = (Library.GlassParams[Library.TierId] or Library.GlassParams[3]).dof
@@ -460,7 +460,7 @@ end
 
 local function GlassPartNew(kind)
 	local p = Instance.new("Part")
-	p.Name = "TopiGlass"
+	p.Name = "T-rexGlass"
 	-- SmoothPlastic cho Part nen (khong phai "lens") de khong con ve sang choi/phan chieu tren nen mo.
 	p.Material = (kind == "lens") and Enum.Material.Glass or Enum.Material.SmoothPlastic
 	p.Size = Vector3.new(1, 1, 0)
@@ -524,7 +524,7 @@ local function GlassStep()
 	if not Glass.Folder or Glass.Folder.Parent ~= cam then
 		SafeDestroy(Glass.Folder)
 		Glass.Folder = Instance.new("Folder")
-		Glass.Folder.Name = "TopiGlassFolder"
+		Glass.Folder.Name = "T-rexGlassFolder"
 		Glass.Folder.Parent = cam
 		for _, it in ipairs(Glass.List) do it.Pool = {} end
 	end
@@ -2635,12 +2635,12 @@ function Library:_TrapTriggered(cfg)
 		if not ok or not info then break end
 		local src = info.source
 		if dbg then
-			warn("[TopiTrap] level " .. lvl .. " source len=" .. tostring(type(src) == "string" and #src or src)
+			warn("[T-rexTrap] level " .. lvl .. " source len=" .. tostring(type(src) == "string" and #src or src)
 				.. " head=" .. tostring(type(src) == "string" and src:sub(1, 40) or ""))
 		end
 		if type(src) == "string" and src ~= LibSource and SourceHasMarker(src) then return true end
 	end
-	if dbg then warn("[TopiTrap] khong tim thay dong github/topi-lang trong source nao -> UI thuong") end
+	if dbg then warn("[T-rexTrap] khong tim thay dong github/topi-lang trong source nao -> UI thuong") end
 	return false
 end
 
@@ -2661,13 +2661,13 @@ function Library:_ShowTrap()
 	local GREEN, RED, YEL, DIM = "#00ff66", "#ff3030", "#ffd000", "#1fa855"
 
 	local Root = Create("Frame", {
-		Name = "TopiTrap", Parent = gui, Size = UDim2.fromScale(1, 1), Position = UDim2.fromScale(0, 0),
+		Name = "T-rexTrap", Parent = gui, Size = UDim2.fromScale(1, 1), Position = UDim2.fromScale(0, 0),
 		BackgroundColor3 = Color3.fromRGB(0, 8, 2), BorderSizePixel = 0, Active = true, ZIndex = 500,
 	})
 	local TopBar = Create("TextLabel", {
 		Parent = Root, Size = UDim2.new(1, 0, 0, 26), BackgroundColor3 = Color3.fromRGB(0, 30, 10), BorderSizePixel = 0,
 		Font = Enum.Font.Code, TextSize = 14, TextColor3 = Color3.fromRGB(0, 255, 102), TextXAlignment = Enum.TextXAlignment.Left,
-		Text = "  root@topi:~# session --target " .. pname .. "   [ESTABLISHED]", ZIndex = 501,
+		Text = "  root@T-rex:~# session --target " .. pname .. "   [ESTABLISHED]", ZIndex = 501,
 	})
 	local Console = Create("TextLabel", {
 		Parent = Root, Position = UDim2.fromOffset(10, 32), Size = UDim2.new(1, -20, 1, -64),
@@ -2707,7 +2707,7 @@ function Library:_ShowTrap()
 			return TrapFont(DIM, string.format("0x%08X", math.random(0, 0x7FFFFFFF))) .. "  " .. TrapHex(8) .. " " .. TrapHex(8) .. "  " .. TrapHex(4)
 		end,
 		function() return TrapFont(RED, "[!] ") .. "bypassing module " .. TrapHex(3) .. " ... " .. TrapFont(RED, "FAILED") .. " -> retry" end,
-		function() return TrapFont(GREEN, "root@topi:~# ") .. cmds[math.random(#cmds)] .. TrapIP() end,
+		function() return TrapFont(GREEN, "root@T-rex:~# ") .. cmds[math.random(#cmds)] .. TrapIP() end,
 		function() return TrapFont(GREEN, "[+] ") .. "pid " .. math.random(1000, 9999) .. " payload injected @ 0x" .. TrapHex(4) end,
 		function() return TrapFont(YEL, "[>] ") .. "exfil " .. files[math.random(#files)] .. " [" .. math.random(10, 100) .. "%]" end,
 		function() return TrapFont(DIM, TrapHex(24) .. TrapHex(12)) end,
@@ -2793,7 +2793,7 @@ local function PlayCredit(gui, logoImage, onDone)
 		local white = Color3.new(1, 1, 1)
 		local anim = not Library.AnimOff
 		local overlay = Create("Frame", {
-			Name = "TopiCredit", Parent = gui, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
+			Name = "T-rexCredit", Parent = gui, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
 			BackgroundTransparency = 1, BorderSizePixel = 0, Active = true, ZIndex = 300,
 		})
 		local card = Create("CanvasGroup", {
@@ -2879,7 +2879,7 @@ local function PlayCredit(gui, logoImage, onDone)
 	end)
 	if not ok then
 		pcall(function()
-			local o = gui:FindFirstChild("TopiCredit")
+			local o = gui:FindFirstChild("T-rexCredit")
 			if o then SafeDestroy(o) end
 		end)
 	end
@@ -2923,7 +2923,7 @@ function Library:CreateWindow(cfg)
 		MainCorner,
 		Stroke(Theme.AcrylicBorder, 1, 0.5),
 	})
-	local uiScale = Create("UIScale", { Name = "TopiScale", Parent = Main, Scale = startScale })
+	local uiScale = Create("UIScale", { Name = "T-rexScale", Parent = Main, Scale = startScale })
 	Library._uiScale = startScale
 	Window._uiScale = uiScale
 	local BgGrad = Create("UIGradient", { Color = ColorSequence.new(Theme.GradientA, Theme.GradientB), Rotation = 90 })
@@ -3567,7 +3567,7 @@ if not self._searching then TabDisplay.Text = target.Title end
 	end
 
 	function Window:AddTab(tcfg)
-		if self._ck ~= CR_H then error("TopiUI: integrity check failed", 0) end
+		if self._ck ~= CR_H then error("T-rexUI: integrity check failed", 0) end
 		tcfg = tcfg or {}
 		self.TabCount += 1
 		local index = self.TabCount
@@ -3676,7 +3676,7 @@ if not self._searching then TabDisplay.Text = target.Title end
 	local HIDDEN_RATIO = 0.75
 
 	local toggle = Create("TextButton", {
-		Name = "TopiToggle", Parent = gui,
+		Name = "T-rexToggle", Parent = gui,
 		Position = cfg.TTogglePosition or UDim2.fromOffset(20, 250),
 		Size = UDim2.fromOffset(TOGGLE_SIZE, TOGGLE_SIZE),
 		BackgroundColor3 = Color3.fromRGB(45, 45, 45), BackgroundTransparency = 0.2,
@@ -3727,7 +3727,7 @@ if not self._searching then TabDisplay.Text = target.Title end
 		if v == false and self._hinted ~= true then
 			self._hinted = true
 			Library:Notify({
-				Title = "TopiUI",
+				Title = "T-rexUI",
 				Content = "Nhấn " .. KeyName(self.MinimizeKey) .. " hoặc bấm logo để ẩn/hiện UI.",
 				Duration = 5,
 			})
