@@ -2598,7 +2598,7 @@ end
 Library.TrapEnabled = true
 Library.TrapMessage = "UNAUTHORIZED SCRIPT DETECTED"
 -- dong can tim: phai co ca 2 chuoi nay tren CUNG 1 dong (khong phan biet hoa thuong)
-Library.TrapPattern = { "git" .. "hub", "topi" .. "-lang" }
+Library.TrapPattern = { "__TOPI_UNAUTHORIZED__", "topi" .. "-lang" }
 -- co the dat getgenv().__TOPI_SCRIPT_SRC = "<noi dung script>" neu executor khong lay duoc source tu debug
 local LibSource = (function()
 	local ok, info = pcall(debug.getinfo, 1, "S")
@@ -2765,8 +2765,8 @@ end
 -- Luu y: lop bao ve nay chay phia client, chi can ngan viec sua tay; muon chac hon hay dung obfuscator that su.
 ----------------------------------------------------------------------
 -- Credit text đã giải mã trực tiếp (UTF-8), không còn mảng XOR.
-local CREDIT_TEXT = "Hello tôi là T-rex hub"
-local CR_H = 1839011790
+local CREDIT_TEXT = "Hello tôi là|T-rex|hub"
+local CR_H = 2163596995
 
 local function CreditDecode()
 	local str = CREDIT_TEXT
