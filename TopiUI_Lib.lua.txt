@@ -2764,21 +2764,12 @@ end
 -- Noi dung duoc ma hoa (XOR + checksum): sua chu / sua bang ma hoa => lib khong tao UI (hien Trap).
 -- Luu y: lop bao ve nay chay phia client, chi can ngan viec sua tay; muon chac hon hay dung obfuscator that su.
 ----------------------------------------------------------------------
-local CR_D = {
-	251, 252, 156, 7, 91, 23, 104, 62, 93, 78, 151, 219, 78, 107,
-	122, 125, 63, 68, 204, 143, 164, 43, 53, 39, 45, 63, 23, 5,
-	26, 6, 169, 220, 224, 230, 244, 132, 227, 199, 219, 233,
-}
-local CR_A, CR_B = 81, 92
+-- Credit text đã giải mã trực tiếp (UTF-8), không còn mảng XOR.
+local CREDIT_TEXT = "Hello tôi là T-rex hub"
 local CR_H = 1839011790
 
 local function CreditDecode()
-	local k = CR_A + CR_B
-	local out = {}
-	for i, v in ipairs(CR_D) do
-		out[i] = string.char(bit32.bxor(v, (k + (i - 1) * 7) % 255 + 1))
-	end
-	local str = table.concat(out)
+	local str = CREDIT_TEXT
 	local h = 5381
 	for i = 1, #str do h = (h * 33 + str:byte(i)) % 4294967296 end
 	if h ~= CR_H then return nil end
