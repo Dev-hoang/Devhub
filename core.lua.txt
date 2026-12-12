@@ -23,7 +23,7 @@ do
 		"RepairShipHoldUntil", "ReadyToDodge", "Doding", "__BF_TELEPORTING",
 	}
 	local function destroyGuis()
-		local names = { TopiHubStatusUI = true, BananaCatStatusUI = true, TopiDiscordCard = true, SB_UI = true, ScreenGuiFly = true, SCGUI = true }
+		local names = { T-rexHubStatusUI = true, BananaCatStatusUI = true, TopiDiscordCard = true, SB_UI = true, ScreenGuiFly = true, SCGUI = true }
 		local parents = {}
 		pcall(function() parents[#parents + 1] = game:GetService("CoreGui") end)
 		pcall(function() parents[#parents + 1] = game:GetService("Players").LocalPlayer:FindFirstChildOfClass("PlayerGui") end)
@@ -2163,7 +2163,7 @@ do
 	local Players = game:GetService("Players")
 	local lp = Players.LocalPlayer
 	local env = getgenv()
-	local UI_KEY = "Show TopiHub Status UI"
+	local UI_KEY = "Show T-rexHub Status UI"
 	local PURPLE = Color3.fromRGB(150, 90, 255)
 	local BG = Color3.fromRGB(18, 12, 30)
 	local function tr(s)
@@ -2477,14 +2477,14 @@ do
 		return lp:WaitForChild("PlayerGui")
 	end
 	local parent = getParent()
-	for _, n in ipairs({ "BananaCatStatusUI", "TopiHubStatusUI" }) do
+	for _, n in ipairs({ "BananaCatStatusUI", "T-rexHubStatusUI" }) do
 		local old = parent:FindFirstChild(n)
 		if old then
 			old:Destroy()
 		end
 	end
 	local gui = Instance.new("ScreenGui")
-	gui.Name = "TopiHubStatusUI"
+	gui.Name = "T-rexHubStatusUI"
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = true
 	gui.DisplayOrder = 999
@@ -2537,14 +2537,14 @@ do
 		l.Parent = frame
 		return l
 	end
-	local titleLabel = makeLabel(tr("TopiHub Status"), PURPLE, 20, 1)
+	local titleLabel = makeLabel(tr("T-rexHub Status"), PURPLE, 20, 1)
 	local statusLabel = makeLabel("Status : ...", Color3.fromRGB(255, 255, 255), 18, 2)
 	local lastStatus
 	local function refresh()
 		local active = computeActive()
 		local text = (override and tick() < overrideUntil) and tr(override) or autoStatus(active)
 		local st = tr("Status") .. " : " .. text
-		local title = tr("TopiHub Status")
+		local title = tr("T-rexHub Status")
 		if titleLabel.Text ~= title then
 			titleLabel.Text = title
 		end
@@ -2561,9 +2561,9 @@ do
 			task.wait(0.3)
 		end
 	end)
-	local SectionStatusUI = PageStatusAndServer.CreateSection("TopiHub Status UI")
+	local SectionStatusUI = PageStatusAndServer.CreateSection("T-rexHub Status UI")
 	SectionStatusUI.CreateToggle({
-		Title = "Show TopiHub Status UI",
+		Title = "Show T-rexHub Status UI",
 		Desc = "Show what the script is doing at the top of the screen",
 		Default = Settings[UI_KEY] == true,
 	}, function(v)
@@ -3695,7 +3695,7 @@ function TopiHub.Hop(name, stop)
 	local ok, done = pcall(function()
 		pcall(function()
 			require(game:GetService("ReplicatedStorage").Notification)
-				.new("<Color=Red>TopiHub : Hop sau " .. TopiHub.Delay .. "s, tat toggle de huy<Color=/>")
+				.new("<Color=Red>T-rexHub : Hop sau " .. T-rexiHub.Delay .. "s, tat toggle de huy<Color=/>")
 				:Display()
 		end)
 		local t0 = tick()
