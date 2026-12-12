@@ -16,14 +16,14 @@ do
 	g.__BF_Track = rt.track
 	local STALE = {
 		"BananaCatMainLoop", "__DSAuraRunning", "__SeaEventDSAuraRunning", "__KillAuraRaidRunning",
-		"LoadScript", "LoadScriptJob", "LoadScriptAt", "__BF_LOADED", "__BF_RESULT", "T-rexHub", "QuestTrainer",
+		"LoadScript", "LoadScriptJob", "LoadScriptAt", "__BF_LOADED", "__BF_RESULT", "TopiHub", "QuestTrainer",
 		"QuestHunterDragon", "QuestDraco", "KilledTerroshark", "DesIdk", "DesIdk2", "DaBringMob", "KillMobRaid",
 		"GoCollectChest", "PathSeaBeast", "PathTerrorshark", "PathSpinBoat", "AimPos", "noclip",
 		"BuddhaRemoteHold", "Sky3Climbing", "FarmingTabActive", "DodgeSkillMobActive", "DodgeCakePrinceMob",
 		"RepairShipHoldUntil", "ReadyToDodge", "Doding", "__BF_TELEPORTING",
 	}
 	local function destroyGuis()
-		local names = { T-rexHubStatusUI = true, BananaCatStatusUI = true, T-rexDiscordCard = true, SB_UI = true, ScreenGuiFly = true, SCGUI = true }
+		local names = { TopiHubStatusUI = true, BananaCatStatusUI = true, TopiDiscordCard = true, SB_UI = true, ScreenGuiFly = true, SCGUI = true }
 		local parents = {}
 		pcall(function() parents[#parents + 1] = game:GetService("CoreGui") end)
 		pcall(function() parents[#parents + 1] = game:GetService("Players").LocalPlayer:FindFirstChildOfClass("PlayerGui") end)
@@ -238,7 +238,7 @@ task.spawn(function()
 	local ok, name = pcall(function()
 		return identifyexecutor and identifyexecutor() or "unknown"
 	end)
-	print("[T-rexFix] executor:", ok and name or "unknown", "| thieu ham:", #miss > 0 and table.concat(miss, ", ") or "khong")
+	print("[BananaFix] executor:", ok and name or "unknown", "| thieu ham:", #miss > 0 and table.concat(miss, ", ") or "khong")
 end)
 local function uiStub()
 	return setmetatable({}, {
@@ -265,7 +265,7 @@ local function guardUI(obj, label)
 					res = table.pack(pcall(v, ...))
 				end
 				if not res[1] then
-					warn(("[T-rexFix] %s.%s failed: %s"):format(label, tostring(k), tostring(res[2])))
+					warn(("[BananaFix] %s.%s failed: %s"):format(label, tostring(k), tostring(res[2])))
 					return uiStub()
 				end
 				return guardUI(res[2], label .. "." .. tostring(k)), unpack(res, 3, res.n)
@@ -430,7 +430,7 @@ function EnsureEliteQuest(name)
 end
 Settings = {}
 HttpService = game:GetService("HttpService")
-FolderName = "T-rex Hub"
+FolderName = "Banana Cat Hub"
 SaveFileNameGame = "-BloxFruitBNNC.json"
 SaveFileName = game.Players.LocalPlayer.Name .. SaveFileNameGame
 function SaveSettings(b, t, A)
@@ -651,16 +651,16 @@ getgenv().ExploitReq = (syn and syn.request)
 getgenv().request = getgenv().request or getgenv().ExploitReq
 task.spawn(function()
 	pcall(function()
-		local DISCORD_LINK = "https://discord.gg/fzHkYauwbG"
+		local DISCORD_LINK = "https://discord.gg/XTBcrRA5ae"
 		local AUTO_REMOVE_AFTER = 15
 		local TweenService = game:GetService("TweenService")
 		local parent = (gethui and gethui()) or game:GetService("CoreGui")
-		local old = parent:FindFirstChild("T-rexDiscordCard")
+		local old = parent:FindFirstChild("TopiDiscordCard")
 		if old then
 			old:Destroy()
 		end
 		local gui = Instance.new("ScreenGui")
-		gui.Name = "T-rexDiscordCard"
+		gui.Name = "TopiDiscordCard"
 		gui.ResetOnSpawn = false
 		gui.IgnoreGuiInset = true
 		gui.DisplayOrder = 999
@@ -815,8 +815,8 @@ function BF_LoadUILibrary()
 			local lib = build(body)
 			if lib then
 				pcall(function()
-					if not isfolder("T-rex Hub") then
-						makefolder("T-rex Hub")
+					if not isfolder("Banana Cat Hub") then
+						makefolder("Banana Cat Hub")
 					end
 					writefile(CACHE, body)
 				end)
@@ -825,14 +825,14 @@ function BF_LoadUILibrary()
 		else
 			lastErr = tostring(body)
 		end
-		warn(("[T-rexFix] tai UI that bai (lan %d/6): %s"):format(attempt, lastErr))
+		warn(("[TopiFix] tai UI that bai (lan %d/6): %s"):format(attempt, lastErr))
 		task.wait(math.min(attempt, 3))
 	end
 	local okc, cached = pcall(readfile, CACHE)
 	if okc then
 		local lib = build(cached)
 		if lib then
-			warn("[T-rexFix] dung UI library tu cache")
+			warn("[TopiFix] dung UI library tu cache")
 			return lib
 		end
 	end
@@ -844,7 +844,7 @@ function BF_LoadUILibrary()
 			Duration = 10,
 		})
 	end)
-	error("[T-rexFix] Khong tai duoc UI library: " .. tostring(lastErr), 0)
+	error("[TopiFix] Khong tai duoc UI library: " .. tostring(lastErr), 0)
 end
 local A = (function()
 	local Library = BF_LoadUILibrary()
@@ -874,7 +874,7 @@ local A = (function()
 		task.defer(function()
 			local ok, err = pcall(cb, table.unpack(args, 1, args.n))
 			if not ok then
-				warn("[T-rexUI] initial callback error:", err)
+				warn("[TopiUI] initial callback error:", err)
 			end
 		end)
 	end
@@ -1311,7 +1311,7 @@ local A = (function()
 				end
 			end
 			function obj.GetNewList()
-				warn("[T-rexUI] slider dropdown khong ho tro GetNewList")
+				warn("[TopiUI] slider dropdown khong ho tro GetNewList")
 			end
 			opt.FunctionCreate = obj
 			return obj
@@ -1449,7 +1449,7 @@ local A = (function()
 	function API.CreateNoti(s)
 		s = s or {}
 		local title = s.Title
-		if title == nil or title == "" or title == "T-rex Hub" then
+		if title == nil or title == "" or title == "Banana Cat Hub" then
 			title = "T-rex Hub"
 		end
 		pcall(function()
@@ -2163,7 +2163,7 @@ do
 	local Players = game:GetService("Players")
 	local lp = Players.LocalPlayer
 	local env = getgenv()
-	local UI_KEY = "Show T-rexHub Status UI"
+	local UI_KEY = "Show TopiHub Status UI"
 	local PURPLE = Color3.fromRGB(150, 90, 255)
 	local BG = Color3.fromRGB(18, 12, 30)
 	local function tr(s)
@@ -2477,14 +2477,14 @@ do
 		return lp:WaitForChild("PlayerGui")
 	end
 	local parent = getParent()
-	for _, n in ipairs({ "BananaCatStatusUI", "T-rexHubStatusUI" }) do
+	for _, n in ipairs({ "BananaCatStatusUI", "TopiHubStatusUI" }) do
 		local old = parent:FindFirstChild(n)
 		if old then
 			old:Destroy()
 		end
 	end
 	local gui = Instance.new("ScreenGui")
-	gui.Name = "T-rexHubStatusUI"
+	gui.Name = "TopiHubStatusUI"
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = true
 	gui.DisplayOrder = 999
@@ -2537,14 +2537,14 @@ do
 		l.Parent = frame
 		return l
 	end
-	local titleLabel = makeLabel(tr("T-rexHub Status"), PURPLE, 20, 1)
+	local titleLabel = makeLabel(tr("TopiHub Status"), PURPLE, 20, 1)
 	local statusLabel = makeLabel("Status : ...", Color3.fromRGB(255, 255, 255), 18, 2)
 	local lastStatus
 	local function refresh()
 		local active = computeActive()
 		local text = (override and tick() < overrideUntil) and tr(override) or autoStatus(active)
 		local st = tr("Status") .. " : " .. text
-		local title = tr("T-rexHub Status")
+		local title = tr("TopiHub Status")
 		if titleLabel.Text ~= title then
 			titleLabel.Text = title
 		end
@@ -2561,9 +2561,9 @@ do
 			task.wait(0.3)
 		end
 	end)
-	local SectionStatusUI = PageStatusAndServer.CreateSection("T-rexHub Status UI")
+	local SectionStatusUI = PageStatusAndServer.CreateSection("TopiHub Status UI")
 	SectionStatusUI.CreateToggle({
-		Title = "Show T-rexHub Status UI",
+		Title = "Show TopiHub Status UI",
 		Desc = "Show what the script is doing at the top of the screen",
 		Default = Settings[UI_KEY] == true,
 	}, function(v)
@@ -3461,7 +3461,7 @@ end)
 StatusPlaceId = SectionServer.CreateLabel({ Title = "PlaceId: " .. game.PlaceId })
 local G = ""
 SectionServer.CreateBox(
-	{ Title = "Input JobId Normal And JobId T-rexCat", Placeholder = "Type here", Number = false, Default = nil },
+	{ Title = "Input JobId Normal And JobId BananaCat", Placeholder = "Type here", Number = false, Default = nil },
 	function(f)
 		G = f
 	end
@@ -3513,13 +3513,13 @@ SectionServer.CreateButton({ Title = "Join JobId" }, function()
 			local K, R, R = G, f()
 			local m = string.find
 			game:GetService("ReplicatedStorage").__ServerBrowser
-				:InvokeServer("teleport", (function() if m(G, "T-rexCat-") then return (R(G)) else return K end end)())
+				:InvokeServer("teleport", (function() if m(G, "BananaCat-") then return (R(G)) else return K end end)())
 		end
 	else
 		local K, R, R = G, f()
 		local m = string.find
 		game:GetService("ReplicatedStorage").__ServerBrowser
-			:InvokeServer("teleport", (function() if m(G, "T-rexCat-") then return (R(G)) else return K end end)())
+			:InvokeServer("teleport", (function() if m(G, "BananaCat-") then return (R(G)) else return K end end)())
 	end
 end)
 SectionServer.CreateButton({ Title = "Copy JobId" }, function()
@@ -3610,7 +3610,7 @@ function HopServer(R, stop)
 	end
 end
 TopiHub = TopiHub or {
-	API = "https://topihub.onrender.com",     nếu không được thì thay https://api-hop-448v.onrender.com 
+	API = "https://topihub.onrender.com",
 	Key = "topi_8f3k29xz",
 	Reported = {},
 	Cache = {},
@@ -3695,11 +3695,11 @@ function TopiHub.Hop(name, stop)
 	local ok, done = pcall(function()
 		pcall(function()
 			require(game:GetService("ReplicatedStorage").Notification)
-				.new("<Color=Red>T-rexHub : Hop sau " .. T-rexHub.Delay .. "s, tat toggle de huy<Color=/>")
+				.new("<Color=Red>TopiHub : Hop sau " .. TopiHub.Delay .. "s, tat toggle de huy<Color=/>")
 				:Display()
 		end)
 		local t0 = tick()
-		while tick() - t0 < T-rexHub.Delay do
+		while tick() - t0 < TopiHub.Delay do
 			if stopped() then
 				return true
 			end
@@ -3799,7 +3799,7 @@ SectionServer.CreateButton({ Title = "Hop Server" }, function()
 end)
 function HopLessAll()
 	require(game:GetService("ReplicatedStorage").Notification)
-		.new("<Color=Red>T-rexHub : Hop Server<Color=/>")
+		.new("<Color=Red>Banana Hub : Hop Server<Color=/>")
 		:Display()
 	local K, R, m, E = game.PlaceId, {}, "", os.date("!*t").hour
 	if
@@ -10320,7 +10320,7 @@ function FarmMethod()
 					wait(0.4)
 				end
 			else
-				-- [T-rex] Het mob: bay toi spawn point (dung Y cua spawn) -> doi 0.4s -> teleport len Y+30
+				-- [Topi] Het mob: bay toi spawn point (dung Y cua spawn) -> doi 0.4s -> teleport len Y+30
 				-- -> bay toi spawn point ke tiep -> lap lai toi khi co mob.
 				local root = t.Character and t.Character:FindFirstChild("HumanoidRootPart")
 				if not root then
@@ -29586,11 +29586,11 @@ SectionWebhook.CreateToggle(
 	end
 )
 local b = {
-	Username = "T-rex i Hub",
-	AvatarURL = "https://cdn.discordapp.com/attachments/1493133469763764254/1575375368875933696/DC50DD35-7980-4C49-AFEE-D81654D367A8.png?ex=6b1e2624&is=6b1cd4a4&hm=fb5d9b86b3bbbbce32c6ee76e94d81a376af7cfb15c28feaa575eee2e608f535&",
-	BannerURL = "https://cdn.discordapp.com/attachments/1501936796232061060/1577622596084572323/E6410238-B3F4-4A91-AA91-1C4230A359F7.png?ex=6b1dc149&is=6b1c6fc9&hm=221d65380df61c6ae06a15f5d3b159b6ff879215dad42a0b830fe20889144cab&",
+	Username = "T-rex Hub",
+	AvatarURL = "https://images-ext-1.discordapp.net/external/9LSZu__Uvs7I0N8MWag-JmwF2iT-pHCHSe2UdixGEXQ/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/1262364141968949308/a_0c5fb64e2cbb35d029d73b44576c6a60.gif",
+	BannerURL = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg",
 	Title = "Banana Hub Notification",
-	FooterText = "T-rex Hub",
+	FooterText = "Binini Hub",
 	Color = 16776960,
 }
 function safe_str(s)
@@ -29684,11 +29684,11 @@ function Webhookprofile()
 	local b, s, X, g =
 		{
 			Color = 16776960,
-			BannerURL = "https://cdn.discordapp.com/attachments/1501936796232061060/1577622596084572323/E6410238-B3F4-4A91-AA91-1C4230A359F7.png?ex=6b1dc149&is=6b1c6fc9&hm=221d65380df61c6ae06a15f5d3b159b6ff879215dad42a0b830fe20889144cab&",
-			AvatarURL = "https://cdn.discordapp.com/attachments/1493133469763764254/1575375368875933696/DC50DD35-7980-4C49-AFEE-D81654D367A8.png?ex=6b1e2624&is=6b1cd4a4&hm=fb5d9b86b3bbbbce32c6ee76e94d81a376af7cfb15c28feaa575eee2e608f535&",
-			Username = "T-rex Hub",
-			Title = "<:T-rexcon:1261744974534541352> T-rex Hub Notification <:T-rexcon:1261744974534541352>",
-			FooterText = "T-rex Hub",
+			BannerURL = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg",
+			AvatarURL = "https://images-ext-1.discordapp.net/external/9LSZu__Uvs7I0N8MWag-JmwF2iT-pHCHSe2UdixGEXQ/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/1262364141968949308/a_0c5fb64e2cbb35d029d73b44576c6a60.gif",
+			Username = "Binini Hub",
+			Title = "<:bananacon:1261744974534541352> Banana Hub Notification <:bananacon:1261744974534541352>",
+			FooterText = "Binini Hub",
 			FruitMinValue = 1000000,
 			ItemMinRarity = 3,
 			MaxFieldLen = 1024,
@@ -30331,7 +30331,7 @@ if not getgenv().BananaCatMainLoop then
 		if tick() - lastHopTick >= 500 then
 			lastHopTick = tick()
 			pcall(function()
-				writefile("Banana Cat Hub/Jobid.json", HttpService:JSONEncode({}))
+				writefile("T-rex Hub/Jobid.json", HttpService:JSONEncode({}))
 			end)
 		end
 		pcall(function()
@@ -30452,7 +30452,7 @@ task.spawn(function()
 	pcall(function()
 		local Lib = A.Library
 		if not Lib or type(Lib.NotifyYesNo) ~= "function" then
-			warn("[T-rexFix] UI lib chưa có NotifyYesNo, bỏ qua notify dừng farm")
+			warn("[TopiFix] UI lib chưa có NotifyYesNo, bỏ qua notify dừng farm")
 			return
 		end
 		local FARM_PAGES = {
